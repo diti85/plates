@@ -1,0 +1,68 @@
+# The images in this repository's README. Rebuild with:  plates build docs/plates.toml
+
+out = "img"
+readme_base = "docs/img"
+theme = { dark = "lacquer", light = "paper" }   # the README shows one or the other, by the reader's GitHub theme
+
+[[plate]]
+name = "banner"
+kind = "hero"
+title = "Plates"
+lead = "README cards that render the same everywhere."
+tagline = "Text drawn as outlines. Motion in plain CSS."
+
+[[plate]]
+name = "card"
+kind = "card"
+kicker = "Open source · since 2024"
+title = "Tidewater"
+summary = "A job queue for Postgres that survives restarts, retries with backoff and never runs a job twice."
+stats = [["2,300+", "commits"], ["1,900+", "tests"], ["41", "releases"]]
+cta = "Read the docs"
+visual = { kind = "lanes", lanes = 4, steps = ["claim", "run", "retry", "ack"], caption = "4 workers, one queue", end = "done" }
+
+[[plate]]
+name = "heatmap"
+kind = "heatmap"
+kicker = "The last 12 months"
+title = "A year of small, steady commits."
+summary = "Most of it is maintenance nobody sees. This is what it adds up to."
+data = "../examples/activity.json"
+stats = [["{total_rounded}", "contributions in the last year"], ["{days_active}", "days with a commit"], ["3", "projects maintained"], ["41", "releases cut"]]
+
+[[plate]]
+name = "terminal"
+kind = "terminal"
+title = "plates: zsh"
+lines = [
+  "$ plates init",
+  "Wrote plates.toml. Next: plates build plates.toml",
+  "$ plates build",
+  "assets/hero.svg  18 KB",
+  "assets/hero-m.svg  17 KB",
+  "assets/project.svg  31 KB",
+  "assets/project-m.svg  31 KB",
+  "Built 4 files. Run `plates snippet plates.toml` for the README markup.",
+  "$ plates build --check",
+  "4 of 4 files match the config.",
+]
+
+[[plate]]
+name = "midnight"
+kind = "card"
+theme = "midnight"
+kicker = "Theme: midnight"
+title = "Lighthouse"
+summary = "Reads every log line and wakes you only for the handful that matter."
+stats = [["4.2M", "lines a day"], ["99.98%", "filtered out"], ["6", "pages a week"]]
+visual = { kind = "sieve", stages = [["4.2M", "log lines a day"], ["900", "anomalies"], ["6", "pages"]] }
+
+[[plate]]
+name = "carbon"
+kind = "card"
+theme = "carbon"
+kicker = "Theme: carbon"
+title = "Releases"
+summary = "One small release most weeks beats a large one each quarter."
+stats = [["41", "this year"], ["9 days", "median gap"], ["0", "rollbacks"]]
+visual = { kind = "bars", values = [2, 3, 2, 4, 3, 3, 5, 4, 3, 4, 3, 5], labels = ["Jan", "Dec"], caption = "Releases a month", mark = "max" }

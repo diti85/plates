@@ -1,0 +1,108 @@
+# Every kind of plate and every built-in visual, for an invented engineer.
+# Build it:  plates build examples/gallery.toml
+
+out = "out"
+theme = "lacquer"
+
+[[plate]]
+name = "hero"
+kind = "hero"
+title = "Juno\nVale"
+lead = "Backend engineer."
+tagline = "I build queues, schedulers and the quiet parts that keep them up."
+
+[[plate]]
+name = "year"
+kind = "heatmap"
+kicker = "The last 12 months"
+title = "A year of small, steady commits."
+summary = "Most of it is maintenance nobody sees. This is what it adds up to."
+data = "activity.json"
+stats = [
+  ["{total_rounded}", "contributions in the last year"],
+  ["{days_active}", "days with a commit"],
+  ["3", "projects maintained"],
+  ["41", "releases cut"],
+]
+
+[[plate]]
+name = "tidewater"
+kind = "card"
+kicker = "Open source · since 2024"
+title = "Tidewater"
+summary = "A job queue for Postgres that survives restarts, retries with backoff and never runs a job twice."
+stats = [["2,300+", "commits"], ["1,900+", "tests"], ["41", "releases"]]
+cta = "Read the docs"
+link = "https://example.com/tidewater"
+visual = { kind = "lanes", lanes = 4, steps = ["claim", "run", "retry", "ack"], caption = "4 workers, one queue", end = "done" }
+
+[[plate]]
+name = "lighthouse"
+kind = "card"
+kicker = "Side project"
+title = "Lighthouse"
+summary = "Reads every log line and wakes you only for the handful that matter."
+stats = [["4.2M", "lines a day"], ["99.98%", "filtered out"], ["6", "pages a week"]]
+cta = "See how it decides"
+visual = { kind = "sieve", stages = [["4.2M", "log lines a day"], ["900", "anomalies"], ["6", "pages"]] }
+
+[[plate]]
+name = "onboarding"
+kind = "card"
+kicker = "Growth engineering"
+title = "Onboarding"
+summary = "The path from a first visit to a paying customer, built and tested like any other system."
+stats = [["4", "stages"], ["38%", "reach a trial"], ["E2E", "tested"]]
+visual = { kind = "funnel", stages = [["Visit", "landing pages, no cookies"], ["Sign up", "rate limits, double opt-in"], ["Trial", "email on a schedule"], ["Customer", "checkout, tested end to end"]] }
+
+[[plate]]
+name = "review"
+kind = "card"
+kicker = "Internal tool"
+title = "Review queue"
+summary = "Drafts are written by a model. Nothing is sent until a person has read it and said yes."
+stats = [["3", "reviewers"], ["12 min", "median wait"], ["0", "sent unread"]]
+visual = { kind = "inbox", steps = ["Draft", "Check", "Approve", "Send"], rows = ["Refund reply · order 4417", "Weekly digest · 212 readers", "Outage notice · status page"], pending = "Needs a look", done = "Approved" }
+
+[[plate]]
+name = "ingest"
+kind = "card"
+kicker = "At work"
+title = "Ingest"
+summary = "Twenty-four producers, one service that validates and routes, two places the data comes to rest."
+stats = [["24", "producers"], ["18M", "events a day"], ["2", "stores"]]
+visual = { kind = "fanin", sources = 24, sinks = ["Postgres", "Parquet"], left = ["24", "producers"], center = ["1", "ingest service"] }
+
+[[plate]]
+name = "releases"
+kind = "card"
+kicker = "Cadence"
+title = "Releases"
+summary = "One small release most weeks beats a large one each quarter."
+stats = [["41", "this year"], ["9 days", "median gap"], ["0", "rollbacks"]]
+visual = { kind = "bars", values = [2, 3, 2, 4, 3, 3, 5, 4, 3, 4, 3, 5], labels = ["Jan", "Dec"], caption = "Releases a month", mark = "max" }
+
+[[plate]]
+name = "numbers"
+kind = "card"
+kicker = "No visual named"
+title = "Just the numbers"
+summary = "Leave the visual out and a card sets its own stats large in the panel. Good for a first plate, before you have a picture in mind."
+stats = [["2,300+", "commits on the main branch"], ["1,900+", "tests, run on every push"], ["41", "releases this year"]]
+
+[[plate]]
+name = "session"
+kind = "terminal"
+title = "tidewater: zsh"
+lines = [
+  "$ tidewater enqueue email.send --arg to=juno@example.com",
+  "queued job 8f2c1a in default",
+  "$ tidewater work --concurrency 4",
+  "# four workers claim jobs with SELECT ... FOR UPDATE SKIP LOCKED",
+  "ok    8f2c1a  email.send      212 ms",
+  "ok    8f2c1b  report.build   1840 ms",
+  "FAIL  8f2c1c  webhook.post   timeout, retry 1 of 5 in 30 s",
+  "ok    8f2c1c  webhook.post    640 ms",
+  "$ tidewater stats",
+  "done 3   failed 0   retried 1   p95 1.8 s",
+]
