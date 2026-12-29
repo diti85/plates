@@ -1,5 +1,7 @@
 # Plates
 
+[![CI](https://github.com/diti85/plates/actions/workflows/ci.yml/badge.svg)](https://github.com/diti85/plates/actions/workflows/ci.yml)
+
 Plates makes animated cards for a GitHub README. Every letter is drawn as a shape, so your fonts show up on every screen, and the motion is plain CSS.
 
 <p>
