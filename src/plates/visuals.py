@@ -393,3 +393,35 @@ def ledger(doc: Doc, w, h, p):
         for j, line in enumerate(lines):
             out.append(doc.text(doc.f.body, line, w - pad, mid + 4.5 - (len(lines) - 1) * 8 + j * 16, 12.5, t.soft, anchor="end"))
     return "".join(out)
+
+
+@visual("specimen")
+def specimen(doc: Doc, w, h, p):
+    """A few letters of the theme's display face as outlines, with the lines a type designer draws."""
+    t, face = doc.t, doc.f.hero
+    text = str(p.get("text", "Aa"))
+    if not 1 <= len(text) <= 6:
+        raise ValueError("specimen.text is one to six characters.")
+    caption, note = str(p.get("caption", "")), str(p.get("note", ""))
+    size = min(h * .66, face.fit(text, h * .66, w * .7, floor=40))
+    k = size / face.upem
+    base = h * .64 if (caption or note) else h * .68
+    os2 = face.tt["OS/2"] if "OS/2" in face.tt else None
+    cap = (getattr(os2, "sCapHeight", 0) or face.upem * .7) * k
+    xh = (getattr(os2, "sxHeight", 0) or face.upem * .5) * k
+    doc.once("@keyframes ants{to{stroke-dashoffset:var(--d)}}.ants{animation:ants 1.6s linear infinite}")
+    out = []
+    for y, name in ((base - cap, "cap"), (base - xh, "x"), (base, "base")):
+        out.append(f'<line x1="18" y1="{n(y)}" x2="{n(w - 18)}" y2="{n(y)}" stroke="{t.accent}" stroke-opacity=".3" stroke-dasharray="1.5 4"/>')
+        out.append(doc.text(doc.f.body, name, w - 18, y - 4, 9.5, t.muted, anchor="end"))
+    out.append(doc.text(face, text, w / 2, base, size, t.accent, anchor="middle", attrs=' fill-opacity=".13"'))
+    out.append(doc.text(
+        face, text, w / 2, base, size, "none", anchor="middle",
+        attrs=f' class="ants" stroke="{t.spark}" stroke-width="{n(1.25 / k)}" stroke-linejoin="round" '
+              f'stroke-dasharray="{n(7 / k)} {n(5 / k)}" style="--d:{n(-12 / k)}"',
+    ))
+    if caption:
+        out.append(_fit_text(doc, doc.f.body, caption, 18, h - 20, 11.2, t.muted, w * .55))
+    if note:
+        out.append(_fit_text(doc, doc.f.strong, note, w - 18, h - 20, 11.2, t.bright, w * .4, anchor="end"))
+    return "".join(out)

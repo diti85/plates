@@ -83,6 +83,15 @@ stats = [["41", "this year"], ["9 days", "median gap"], ["0", "rollbacks"]]
 visual = { kind = "bars", values = [2, 3, 2, 4, 3, 3, 5, 4, 3, 4, 3, 5], labels = ["Jan", "Dec"], caption = "Releases a month", mark = "max" }
 
 [[plate]]
+name = "letters"
+kind = "card"
+kicker = "How it works"
+title = "Letters as shapes"
+summary = "Every string is shaped once and stored as outlines, so the typeface you chose is the one people see."
+stats = [["5", "bundled typefaces"], ["1", "copy of each glyph"], ["0", "fonts to load"]]
+visual = { kind = "specimen", text = "Aa", caption = "The theme's display face", note = "outlines, not text" }
+
+[[plate]]
 name = "numbers"
 kind = "card"
 kicker = "No visual named"

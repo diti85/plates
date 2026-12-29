@@ -116,6 +116,7 @@ A heatmap's text can quote the data: `{total}`, `{total_rounded}`, `{private}`, 
 | `inbox` | Steps with a token walking them, and rows whose status flips as it passes. | `steps` (2 to 5), `rows` (up to 4), `pending`, `done` |
 | `fanin` | Many sources into one node, out to a few stores. | `sources` (3 to 60), `sinks` (up to 3), `left`, `center` |
 | `bars` | One bar per value, the tallest or the last one marked. | `values`, `labels`, `caption`, `mark` (`last`, `max`, `none`) |
+| `specimen` | A few letters of the display face as outlines, on a type designer's guide lines. | `text` (1 to 6 characters), `caption`, `note` |
 | `ledger` | The card's own stats, set large. Used when no visual is named. | `rows` |
 
 `plates visuals`, `plates kinds` and `plates themes` list what is installed.
