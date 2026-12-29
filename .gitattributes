@@ -1,0 +1,3 @@
+# Built by scripts/build_site.py. Keeps the gallery page out of the language bar and collapses it in diffs.
+site/index.html linguist-generated=true
+site/plates/** linguist-generated=true
